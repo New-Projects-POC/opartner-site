@@ -1,0 +1,129 @@
+.phone-swiper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.phone-swiper__shell {
+  width: 240px;
+  background: #0F172A;
+  border-radius: 44px;
+  padding: 14px 8px 10px;
+  box-shadow:
+    0 0 0 1px #1E293B,
+    0 0 0 7px #F8FAFC,
+    0 0 0 8px #E2E8F0,
+    0 20px 60px rgba(15,23,42,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  position: relative;
+}
+
+/* Side buttons */
+.phone-swiper__shell::before {
+  content: '';
+  position: absolute;
+  top: 80px; right: -5px;
+  width: 4px; height: 60px;
+  background: #1E293B;
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 -40px 0 #1E293B, 0 40px 0 #1E293B;
+}
+.phone-swiper__shell::after {
+  content: '';
+  position: absolute;
+  top: 110px; left: -5px;
+  width: 4px; height: 80px;
+  background: #1E293B;
+  border-radius: 3px 0 0 3px;
+}
+
+.phone-swiper__notch {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.phone-swiper__speaker {
+  width: 72px; height: 7px;
+  background: #1E293B;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.phone-swiper__screen {
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+  background: #F8FAFC;
+  aspect-ratio: 9/19;
+  width: 100%;
+}
+
+.phone-swiper__status {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 6px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0F172A;
+  z-index: 10;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9), transparent);
+}
+
+.phone-swiper__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.phone-swiper__img.active {
+  opacity: 1;
+}
+.phone-swiper__img.out {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.phone-swiper__homearea {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.phone-swiper__home-pill {
+  width: 100px; height: 5px;
+  background: #374151;
+  border-radius: 4px;
+}
+
+/* Dots */
+.phone-swiper__dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.phone-swiper__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #CBD5E1;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+.phone-swiper__dot.active {
+  background: #1A56DB;
+  width: 22px;
+  border-radius: 4px;
+}
